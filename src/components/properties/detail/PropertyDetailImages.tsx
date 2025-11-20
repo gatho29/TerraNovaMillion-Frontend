@@ -31,6 +31,8 @@ export default function PropertyDetailImages({ property }: PropertyDetailImagesP
           priority
           loading="eager"
           sizes="100vw"
+          quality={80}
+          fetchPriority="high"
           unoptimized={isExternalUrl(imageUrl) && imageUrl !== FALLBACK_IMAGE}
           onError={() => setMainImageError(true)}
         />
@@ -54,6 +56,8 @@ export default function PropertyDetailImages({ property }: PropertyDetailImagesP
                   fill
                   className="object-cover"
                   loading="lazy"
+                  quality={50}
+                  fetchPriority="low"
                   sizes="(max-width: 768px) 50vw, 33vw"
                   unoptimized={isExternalUrl(imageSrc) && imageSrc !== FALLBACK_IMAGE}
                   onError={() => handleGalleryError(imageKey)}

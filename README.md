@@ -1,56 +1,124 @@
 # 🏠 TerraNovaMillion Frontend
 
-Frontend desarrollado con **Next.js 14**, **TypeScript** y **Tailwind CSS** para la plataforma de gestión de propiedades inmobiliarias TerraNova.
+Frontend desarrollado con **Next.js 16**, **TypeScript** y **Tailwind CSS 4** para la plataforma de gestión de propiedades inmobiliarias TerraNovaMillion.
 
 ## 📋 Descripción
 
-TerraNova Frontend es una aplicación web moderna y responsive que permite a los usuarios buscar, filtrar y visualizar propiedades inmobiliarias. La aplicación se comunica con el backend TerraNova para obtener datos en tiempo real.
+TerraNovaMillion Frontend es una aplicación web moderna y responsive que permite a los usuarios buscar, filtrar y visualizar propiedades inmobiliarias. La aplicación se comunica con el backend TerraNova para obtener datos en tiempo real, con optimizaciones avanzadas de rendimiento y una experiencia de usuario excepcional.
 
 ## ✨ Características
 
-- ✅ Lista de propiedades con diseño responsive
-- ✅ Filtros de búsqueda avanzados (nombre, dirección, rango de precios)
-- ✅ Vista de detalles de cada propiedad
-- ✅ Búsqueda optimizada con debounce
-- ✅ Manejo robusto de errores
-- ✅ Estados de carga y mensajes informativos
-- ✅ Diseño responsive con Tailwind CSS
-- ✅ Arquitectura limpia y modular
-- ✅ Pruebas unitarias con Jest y React Testing Library
-- ✅ TypeScript para type safety
-- ✅ Optimizaciones de rendimiento
+### Funcionalidades Principales
+- ✅ **Hero Section con Carrusel** - Carrusel automático de propiedades destacadas
+- ✅ **Búsqueda Hero** - Búsqueda rápida desde el hero section
+- ✅ **Lista de propiedades** con diseño responsive y paginación
+- ✅ **Filtros avanzados** con botón de búsqueda manual:
+  - Filtro por nombre (mínimo 4 caracteres, sin acentos)
+  - Filtro por dirección (mínimo 4 caracteres, sin acentos)
+  - Rango de precios (mínimo y máximo, validación de 8+ dígitos)
+  - Formato automático de precios con separadores de miles
+- ✅ **Vista de detalles completa** de cada propiedad
+- ✅ **Sincronización URL** - Filtros y paginación sincronizados con la URL
+- ✅ **Lazy Loading** - Carga diferida de componentes no críticos
+- ✅ **Optimización de imágenes** - Formatos modernos (AVIF, WebP) y lazy loading
+- ✅ **Manejo robusto de errores** con mensajes informativos
+- ✅ **Estados de carga** con skeletons y spinners
+- ✅ **Diseño responsive** con Tailwind CSS 4
+- ✅ **Arquitectura limpia y modular**
+- ✅ **241 pruebas unitarias** con Jest y React Testing Library
+- ✅ **TypeScript** para type safety completo
+- ✅ **Optimizaciones de rendimiento** (LCP, TBT, FCP)
 
 ## 🛠️ Tecnologías
 
-- **Next.js 14** - Framework React con App Router
+- **Next.js 16** - Framework React con App Router
 - **React 19** - Biblioteca de UI
-- **TypeScript** - Tipado estático
+- **TypeScript 5** - Tipado estático
 - **Tailwind CSS 4** - Framework de estilos utility-first
-- **Jest** - Framework de testing
+- **Jest 30** - Framework de testing
 - **React Testing Library** - Utilidades para testing de componentes
 - **ESLint** - Linter para JavaScript/TypeScript
+- **Lucide React** - Iconos modernos
 
 ## 🏗️ Arquitectura
 
-El proyecto sigue una arquitectura limpia y modular:
+El proyecto sigue una arquitectura limpia y modular con separación clara de responsabilidades:
 
 ```
 src/
-├── app/                    # Next.js App Router (páginas)
-│   ├── page.tsx            # Página principal (lista de propiedades)
-│   ├── properties/[id]/    # Página de detalles de propiedad
-│   └── layout.tsx          # Layout principal
-├── components/             # Componentes reutilizables
-│   ├── ui/                 # Componentes base (Button, Input, Card, etc.)
-│   └── properties/         # Componentes específicos de propiedades
-├── hooks/                  # Custom hooks
-│   └── useProperties.ts    # Hook para manejar propiedades
-├── lib/                    # Utilidades y servicios
-│   ├── api/                # Servicios de API
-│   └── utils/              # Funciones utilitarias
-├── types/                  # Tipos TypeScript
-│   └── property.ts         # Tipos de propiedades
-└── __tests__/              # Pruebas unitarias
+├── app/                          # Next.js App Router (páginas)
+│   ├── page.tsx                  # Página principal (lista de propiedades)
+│   ├── properties/[id]/          # Página de detalles de propiedad
+│   │   └── page.tsx
+│   ├── layout.tsx                # Layout principal con fuentes
+│   └── globals.css               # Estilos globales
+│
+├── components/                   # Componentes reutilizables
+│   ├── ui/                       # Componentes base
+│   │   ├── Button.tsx
+│   │   ├── Input.tsx
+│   │   ├── Card.tsx
+│   │   ├── LoadingSpinner.tsx
+│   │   ├── ErrorMessage.tsx
+│   │   └── Pagination.tsx
+│   │
+│   ├── hero/                     # Componentes del hero section
+│   │   ├── HeroSection.tsx       # Hero principal con carrusel
+│   │   ├── HeroSearchCard.tsx    # Card de búsqueda en hero
+│   │   └── HeroHighlight.tsx     # Highlight de propiedad actual
+│   │
+│   ├── properties/               # Componentes de propiedades
+│   │   ├── PropertySearchContent.tsx  # Contenedor principal de búsqueda
+│   │   ├── filters/
+│   │   │   └── PropertyFilters.tsx    # Filtros avanzados
+│   │   ├── list/
+│   │   │   ├── PropertyList.tsx       # Lista de propiedades
+│   │   │   ├── PropertyCard.tsx       # Card individual
+│   │   │   └── PropertySkeleton.tsx   # Skeleton loader
+│   │   ├── detail/                    # Componentes de detalle
+│   │   │   ├── PropertyDetailContent.tsx
+│   │   │   ├── PropertyDetailHeader.tsx
+│   │   │   ├── PropertyDetailImages.tsx
+│   │   │   ├── PropertyDetailAddress.tsx
+│   │   │   ├── PropertyDetailFeatures.tsx
+│   │   │   ├── PropertyDetailInfo.tsx
+│   │   │   ├── PropertyDetailOwner.tsx
+│   │   │   ├── PropertyDetailTraces.tsx
+│   │   │   └── PropertyDetailSkeleton.tsx
+│   │   └── shared/
+│   │       └── SectionHeader.tsx
+│   │
+│   ├── sections/                 # Secciones de marketing
+│   │   ├── WhyTerraNovaSection.tsx
+│   │   └── GrowBusinessSection.tsx
+│   │
+│   └── layout/                   # Componentes de layout
+│       └── SiteFooter.tsx
+│
+├── hooks/                        # Custom hooks
+│   ├── useProperties.ts          # Hook para obtener propiedades
+│   ├── useSearchParamsSync.ts    # Sincronización URL ↔ Estado
+│   └── useHeroCarousel.ts       # Lógica del carrusel hero
+│
+├── lib/                          # Utilidades y servicios
+│   ├── api/
+│   │   ├── config.ts            # Configuración de API
+│   │   └── propertyService.ts   # Servicio de propiedades
+│   ├── utils/
+│   │   ├── cache.ts             # Utilidades de caché
+│   │   ├── debounce.ts          # Función debounce
+│   │   ├── formatters.ts        # Formateo de datos
+│   │   ├── imageUtils.ts        # Utilidades de imágenes
+│   │   └── validation.ts        # Validación y sanitización
+│   └── constants.ts             # Constantes de la aplicación
+│
+├── types/                        # Tipos TypeScript
+│   └── property.ts              # Tipos de propiedades y DTOs
+│
+└── __tests__/                    # Pruebas unitarias (241 tests)
+    ├── components/               # Tests de componentes
+    ├── hooks/                    # Tests de hooks
+    └── lib/                      # Tests de utilidades
 ```
 
 ## 🚀 Inicio Rápido
@@ -63,9 +131,10 @@ src/
 
 ### Instalación
 
-1. **Clonar o acceder al repositorio:**
+1. **Clonar el repositorio:**
 ```bash
-cd C:\Users\guerr\Desktop\PurebaMillion\TerraNova-Frontend
+git clone git remote add origin https://github.com/gatho29/TerraNovaMillion-Frontend.git
+cd TerraNova-Frontend
 ```
 
 2. **Instalar dependencias:**
@@ -94,19 +163,19 @@ La aplicación estará disponible en: `http://localhost:3000`
 
 ```bash
 # Desarrollo
-npm run dev          # Inicia el servidor de desarrollo
+npm run dev          # Inicia el servidor de desarrollo (puerto 3000)
 
 # Producción
-npm run build        # Crea una build de producción
+npm run build        # Crea una build de producción optimizada
 npm start            # Inicia el servidor de producción
 
 # Testing
-npm test             # Ejecuta las pruebas unitarias
+npm test             # Ejecuta todas las pruebas unitarias (241 tests)
 npm run test:watch   # Ejecuta las pruebas en modo watch
-npm run test:coverage # Ejecuta las pruebas con cobertura
+npm run test:coverage # Ejecuta las pruebas con cobertura de código
 
 # Linting
-npm run lint         # Ejecuta ESLint
+npm run lint         # Ejecuta ESLint para verificar código
 ```
 
 ## 🔌 Integración con el Backend
@@ -120,63 +189,162 @@ El frontend se comunica con el backend TerraNova a través de los siguientes end
 
 ### Parámetros de Filtro
 
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| `name` | string | Búsqueda parcial por nombre (case-insensitive) |
-| `addressProperty` | string | Búsqueda parcial por dirección (case-insensitive) |
-| `minPrice` | number | Precio mínimo |
-| `maxPrice` | number | Precio máximo |
+| Parámetro | Tipo | Descripción | Validación |
+|-----------|------|-------------|------------|
+| `name` | string | Búsqueda por nombre (normalizado, sin acentos) | Mínimo 4 caracteres |
+| `addressProperty` o `address` | string | Búsqueda por dirección (normalizado, sin acentos) | Mínimo 4 caracteres |
+| `minPrice` | number | Precio mínimo en COP | Mínimo 8 dígitos |
+| `maxPrice` | number | Precio máximo en COP | Mínimo 8 dígitos |
 
-## 📱 Funcionalidades
+### Características de Búsqueda
+
+- **Normalización de texto:** Las búsquedas ignoran acentos (ej: "medellin" encuentra "medellín")
+- **Búsqueda case-insensitive:** No distingue entre mayúsculas y minúsculas
+- **Formato de precios:** Los precios se formatean automáticamente con separadores de miles
+- **Validación:** Los precios deben tener al menos 8 dígitos
+
+## 📱 Funcionalidades Detalladas
 
 ### Página Principal
 
-- **Lista de propiedades:** Grid responsive que muestra todas las propiedades disponibles
-- **Filtros de búsqueda:** 
-  - Filtro por nombre (búsqueda en tiempo real con debounce)
-  - Filtro por dirección (búsqueda en tiempo real con debounce)
-  - Rango de precios (precio mínimo y máximo)
-  - Botón para limpiar todos los filtros
-- **Estados de carga:** Spinner mientras se cargan los datos
-- **Manejo de errores:** Mensajes de error claros con opción de reintentar
+#### Hero Section
+- **Carrusel automático:** Muestra hasta 6 propiedades destacadas
+- **Navegación manual:** Botones para navegar entre propiedades
+- **Búsqueda hero:** Búsqueda rápida desde el hero (visible en pantallas XL+)
+- **Búsqueda móvil:** Card de búsqueda separada para pantallas pequeñas
+- **Transiciones suaves:** Animaciones fade entre propiedades
+
+#### Filtros Avanzados
+- **Filtro por nombre:** Búsqueda con normalización (sin acentos)
+- **Filtro por dirección:** Búsqueda con normalización (sin acentos)
+- **Rango de precios:**
+  - Precio mínimo y máximo independientes
+  - Validación de rango (máximo >= mínimo)
+  - Formato automático con separadores de miles
+  - Validación de mínimo 8 dígitos
+- **Botón de búsqueda:** Búsqueda manual (no automática al escribir)
+- **Botón limpiar:** Limpia todos los filtros y resetea la página
+
+#### Lista de Propiedades
+- **Grid responsive:** 1 columna (móvil), 2 (tablet), 3 (desktop)
+- **Paginación:** Navegación entre páginas con sincronización URL
+- **Estados de carga:** Skeletons mientras se cargan los datos
+- **Manejo de errores:** Mensajes claros con opción de reintentar
+- **Sin resultados:** Mensaje amigable cuando no hay propiedades
 
 ### Página de Detalles
 
-- **Información completa:** Muestra todos los detalles de la propiedad
-- **Imagen de la propiedad:** Imagen principal con fallback a imagen predeterminada
-- **Navegación:** Botón para volver a la lista de propiedades
+- **Header:** Título, precio y botón de volver
+- **Imágenes:**
+  - Imagen principal con prioridad de carga
+  - Galería de imágenes adicionales (hasta 6)
+  - Fallback automático si la imagen no carga
+- **Información completa:**
+  - Dirección
+  - Características (código interno, año)
+  - Información general
+  - Propietario (con foto)
+  - Historial de transacciones (traces)
+- **Navegación:** Botón para volver a la lista
+
+## ⚡ Optimizaciones de Rendimiento
+
+### Métricas Objetivo
+
+| Métrica | Objetivo | Estado |
+|---------|----------|--------|
+| **Performance Score** | 85+ | ✅ Optimizado |
+| **LCP (Largest Contentful Paint)** | < 2.5s | ✅ Optimizado |
+| **TBT (Total Blocking Time)** | < 200ms | ✅ Optimizado |
+| **FCP (First Contentful Paint)** | < 1.8s | ✅ Optimizado |
+| **SI (Speed Index)** | < 3.4s | ✅ Optimizado |
+| **CLS (Cumulative Layout Shift)** | < 0.1 | ✅ Optimizado |
+
+### Optimizaciones Implementadas
+
+#### Imágenes
+- **Formatos modernos:** AVIF y WebP automáticos
+- **Calidad adaptativa:**
+  - LCP (Hero primera imagen): `quality={85}`, `fetchPriority="high"`
+  - Imágenes críticas: `quality={80}`, `fetchPriority="high"`
+  - Imágenes visibles: `quality={60}`, `fetchPriority="low"`
+  - Imágenes no críticas: `quality={50}`, `fetchPriority="low"`
+- **Lazy loading:** Imágenes fuera del viewport se cargan bajo demanda
+- **Priority loading:** Primera imagen del hero con `priority` y `loading="eager"`
+- **Unoptimized para externas:** URLs externas no optimizadas por Next.js
+
+#### Code Splitting
+- **Lazy loading de componentes:**
+  - `PropertyFilters` - Carga diferida
+  - `PropertyList` - Carga diferida
+  - `SectionHeader` - Carga diferida
+  - `Pagination` - Carga diferida
+  - `WhyTerraNovaSection` - Carga diferida
+  - `GrowBusinessSection` - Carga diferida
+  - `SiteFooter` - Carga diferida
+- **Suspense boundaries:** Fallbacks optimizados para mejor UX
+
+#### Next.js Configuration
+- **Image optimization:**
+  - Calidades: `[50, 60, 75, 85, 90]`
+  - Formatos: `["image/avif", "image/webp"]`
+  - Cache TTL: 1 año
+  - Device sizes optimizados
+- **Package imports:** Optimización de `lucide-react`
+- **Compresión:** Habilitada
+
+#### Fuentes
+- **Preload:** Fuente principal con preload
+- **Display swap:** Evita FOIT (Flash of Invisible Text)
+- **Subsets:** Solo latin para reducir tamaño
 
 ## 🎨 Estilos y Diseño
 
 El proyecto utiliza **Tailwind CSS 4** para los estilos. Todos los componentes están diseñados para ser completamente responsive:
 
-- **Mobile First:** Diseño optimizado primero para móviles
-- **Breakpoints:** 
-  - `sm`: 640px
-  - `md`: 768px
-  - `lg`: 1024px
-  - `xl`: 1280px
+### Breakpoints
+
+- `sm`: 640px
+- `md`: 768px
+- `lg`: 1024px
+- `xl`: 1280px
+- `2xl`: 1536px
 
 ### Componentes de UI
 
 Todos los componentes base están en `src/components/ui/`:
-- `Button` - Botón reutilizable con variantes
-- `Input` - Input con label y manejo de errores
-- `Card` - Tarjeta contenedora
-- `LoadingSpinner` - Spinner de carga
-- `ErrorMessage` - Mensaje de error
+
+- **Button** - Botón reutilizable con variantes (primary, outline)
+- **Input** - Input con label, validación y mensajes de error
+- **Card** - Tarjeta contenedora con hover effects
+- **LoadingSpinner** - Spinner de carga con diferentes tamaños
+- **ErrorMessage** - Mensaje de error con opción de reintentar
+- **Pagination** - Componente de paginación con navegación
+
+### Paleta de Colores
+
+- **Primario:** Rosa (`pink-500`, `pink-600`)
+- **Secundario:** Púrpura (`purple-500`)
+- **Acento:** Azul (`blue-500`)
+- **Texto:** Gris oscuro (`gray-900`)
+- **Fondo:** Gris claro (`gray-50`, `gray-100`)
 
 ## 🧪 Testing
 
-El proyecto incluye pruebas unitarias usando **Jest** y **React Testing Library**.
+El proyecto incluye **241 pruebas unitarias** usando **Jest 30** y **React Testing Library**.
 
-### Estructura de Pruebas
+### Cobertura de Tests
 
 ```
 src/__tests__/
-├── components/      # Pruebas de componentes
-├── hooks/           # Pruebas de hooks
-└── lib/             # Pruebas de utilidades y servicios
+├── components/
+│   ├── hero/              # 3 tests (HeroSection, HeroSearchCard, HeroHighlight)
+│   ├── layout/            # 1 test (SiteFooter)
+│   ├── properties/        # 15 tests (List, Card, Filters, SearchContent, Detail, Shared)
+│   ├── sections/          # 2 tests (WhyTerraNova, GrowBusiness)
+│   └── ui/                # 6 tests (Button, Card, Input, LoadingSpinner, Pagination, ErrorMessage)
+├── hooks/                 # 2 tests (useProperties, useHeroCarousel)
+└── lib/                   # 3 tests (propertyService, debounce, formatters)
 ```
 
 ### Ejecutar Pruebas
@@ -185,25 +353,26 @@ src/__tests__/
 # Todas las pruebas
 npm test
 
-# Modo watch
+# Modo watch (desarrollo)
 npm run test:watch
 
-# Con cobertura
+# Con cobertura de código
 npm run test:coverage
 ```
 
-## 📚 Documentación del Código
+### Estructura de Pruebas
 
-Todo el código está documentado con comentarios JSDoc que explican:
-- Propósito de cada función/clase/componente
-- Parámetros y valores de retorno
-- Ejemplos de uso cuando es relevante
+Cada componente tiene su archivo de prueba correspondiente:
+- `ComponentName.test.tsx` - Pruebas del componente
+- Mocks de dependencias externas (Next.js Image, Router, etc.)
+- Tests de renderizado, interacción y casos edge
 
 ## 🔧 Configuración
 
 ### TypeScript
 
-El proyecto está completamente tipado con TypeScript. Los tipos principales están en `src/types/property.ts`.
+El proyecto está completamente tipado con TypeScript 5. Los tipos principales están en:
+- `src/types/property.ts` - Tipos de propiedades, owners, images, traces
 
 ### Path Aliases
 
@@ -214,7 +383,35 @@ Ejemplo:
 ```typescript
 import { Property } from "@/types/property";
 import Button from "@/components/ui/Button";
+import { useProperties } from "@/hooks/useProperties";
 ```
+
+### Next.js Configuration
+
+Archivo: `next.config.ts`
+
+```typescript
+{
+  images: {
+    remotePatterns: [...],      // URLs permitidas para imágenes
+    qualities: [50, 60, 75, 85, 90],
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 31536000,  // 1 año
+  },
+  compress: true,
+  reactStrictMode: true,
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
+}
+```
+
+### Git Configuration
+
+El proyecto incluye `.gitattributes` para normalizar line endings:
+- Archivos de código: `LF` (Unix)
+- Archivos binarios: Sin conversión
+- Automático para todos los archivos de texto
 
 ## 🌐 Variables de Entorno
 
@@ -222,24 +419,57 @@ import Button from "@/components/ui/Button";
 |----------|-------------|-------------------|
 | `NEXT_PUBLIC_API_URL` | URL base del backend | `http://localhost:5000` |
 
-## 📦 Estructura de Archivos
+## 📦 Estructura de Archivos Completa
 
 ```
 TerraNova-Frontend/
 ├── src/
 │   ├── app/                    # Next.js App Router
+│   │   ├── page.tsx
+│   │   ├── layout.tsx
+│   │   ├── globals.css
+│   │   └── properties/[id]/
+│   │       └── page.tsx
+│   │
 │   ├── components/             # Componentes React
+│   │   ├── ui/                 # Componentes base
+│   │   ├── hero/               # Hero section
+│   │   ├── properties/       # Componentes de propiedades
+│   │   ├── sections/           # Secciones de marketing
+│   │   └── layout/              # Componentes de layout
+│   │
 │   ├── hooks/                  # Custom hooks
+│   │   ├── useProperties.ts
+│   │   ├── useSearchParamsSync.ts
+│   │   └── useHeroCarousel.ts
+│   │
 │   ├── lib/                    # Utilidades y servicios
+│   │   ├── api/
+│   │   ├── utils/
+│   │   └── constants.ts
+│   │
 │   ├── types/                  # Tipos TypeScript
-│   └── __tests__/              # Pruebas unitarias
+│   │   └── property.ts
+│   │
+│   ├── __tests__/              # Pruebas unitarias (241 tests)
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   └── lib/
+│   │
+│   └── jest.d.ts               # Declaraciones de tipos para Jest
+│
 ├── public/                     # Archivos estáticos
+│   └── image/                  # Imágenes públicas
+│
+├── .gitattributes              # Configuración de Git (line endings)
+├── .gitignore                  # Archivos ignorados por Git
 ├── jest.config.cjs             # Configuración de Jest
 ├── jest.setup.js               # Setup de Jest
 ├── next.config.ts              # Configuración de Next.js
 ├── tailwind.config.ts          # Configuración de Tailwind
 ├── tsconfig.json               # Configuración de TypeScript
-└── package.json                # Dependencias y scripts
+├── package.json                # Dependencias y scripts
+└── README.md                   # Este archivo
 ```
 
 ## 🚀 Despliegue
@@ -247,13 +477,28 @@ TerraNova-Frontend/
 ### Build de Producción
 
 ```bash
+# Crear build optimizado
 npm run build
+
+# Iniciar servidor de producción
 npm start
 ```
 
 ### Variables de Entorno en Producción
 
-Asegúrate de configurar `NEXT_PUBLIC_API_URL` con la URL de tu backend en producción.
+Asegúrate de configurar `NEXT_PUBLIC_API_URL` con la URL de tu backend en producción:
+
+```env
+NEXT_PUBLIC_API_URL=https://api.terranovamillion.com
+```
+
+### Optimizaciones de Build
+
+- **Code splitting automático:** Next.js divide el código en chunks optimizados
+- **Tree shaking:** Elimina código no utilizado
+- **Minificación:** JavaScript y CSS minificados
+- **Compresión:** Gzip/Brotli habilitado
+- **Image optimization:** Imágenes optimizadas automáticamente
 
 ## 🤝 Contribuir
 
@@ -262,13 +507,18 @@ Asegúrate de configurar `NEXT_PUBLIC_API_URL` con la URL de tu backend en produ
 3. Push a la rama (`git push origin feature/AmazingFeature`)
 4. Abrir un Pull Request
 
-## 📝 Convenciones de Código
+### Convenciones de Código
 
 - **TypeScript:** Todo el código debe estar tipado
 - **Componentes:** Usar PascalCase para nombres de componentes
 - **Funciones:** Usar camelCase para nombres de funciones
 - **Archivos:** Usar PascalCase para componentes, camelCase para utilidades
+- **Tests:** Cada componente debe tener su archivo de prueba
 - **Documentación:** Comentar funciones complejas y componentes públicos
+
+### Line Endings
+
+El proyecto usa **LF (Unix)** para todos los archivos de código. Git automáticamente normaliza los line endings gracias a `.gitattributes`.
 
 ## 🐛 Problemas Conocidos
 
@@ -287,6 +537,7 @@ Este proyecto está bajo la Licencia MIT.
 - Next.js Team
 - React Team
 - Tailwind CSS Team
+- Jest y React Testing Library Teams
 - Comunidad de desarrolladores
 
 ---

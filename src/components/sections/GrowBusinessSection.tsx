@@ -35,6 +35,8 @@ export default function GrowBusinessSection() {
               className="object-cover lg:object-contain"
               sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
               loading="lazy"
+              quality={60}
+              fetchPriority="low"
               priority={false}
             />
           </div>

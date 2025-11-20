@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { formatSaleDate } from "@/lib/utils/formatters";
-import { getImageUrl, FALLBACK_IMAGE } from "@/lib/utils/imageUtils";
+import { getImageUrl, FALLBACK_IMAGE, isExternalUrl } from "@/lib/utils/imageUtils";
 import type { PropertyOwner } from "@/types/property";
 
 export interface PropertyDetailOwnerProps {
@@ -24,7 +24,10 @@ export default function PropertyDetailOwner({ owner }: PropertyDetailOwnerProps)
             fill
             className="object-cover"
             sizes="80px"
-            unoptimized={photoUrl.startsWith("data:image")}
+            quality={60}
+            loading="lazy"
+            fetchPriority="low"
+            unoptimized={isExternalUrl(photoUrl) || photoUrl.startsWith("data:image")}
             onError={() => setImageError(true)}
           />
         </div>

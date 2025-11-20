@@ -63,8 +63,9 @@ export default function HeroSection({
               fill
               className="object-cover object-center"
               sizes="100vw"
-              quality={90}
+              quality={50}
               loading="lazy"
+              fetchPriority="low"
               unoptimized={shouldUnoptimize(getImageSrc(heroProperties[prevHeroIndex]))}
               onError={() => {
                 if (heroProperties[prevHeroIndex]?.id) {
@@ -90,7 +91,8 @@ export default function HeroSection({
             loading={heroIndex === 0 ? "eager" : "lazy"}
             className="object-cover object-center"
             sizes="100vw"
-            quality={90}
+            quality={heroIndex === 0 ? 85 : 50}
+            fetchPriority={heroIndex === 0 ? "high" : "low"}
             unoptimized={shouldUnoptimize(getImageSrc(currentProperty))}
             onError={() => {
               if (currentProperty?.id) {

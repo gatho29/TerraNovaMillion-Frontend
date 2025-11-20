@@ -29,6 +29,8 @@ export default function PropertyCard({ property }: PropertyCardProps) {
             className="object-cover"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             loading="lazy"
+            quality={60}
+            fetchPriority="low"
             unoptimized={isExternalUrl(imageUrl) && imageUrl !== FALLBACK_IMAGE}
             onError={() => setImageError(true)}
           />

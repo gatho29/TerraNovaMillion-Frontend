@@ -2,8 +2,6 @@
 "use client";
 
 import { useMemo, useState, useCallback, lazy, Suspense, useEffect, useRef } from "react";
-import PropertyList from "@/components/properties/list/PropertyList";
-import SectionHeader from "@/components/properties/shared/SectionHeader";
 import HeroSection from "@/components/hero/HeroSection";
 import HeroSearchCard from "@/components/hero/HeroSearchCard";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
@@ -13,7 +11,9 @@ import { ITEMS_PER_PAGE } from "@/lib/constants";
 import { normalizeText } from "@/lib/utils/validation";
 import type { PropertyFilters as PropertyFiltersType } from "@/types/property";
 
-// Lazy loading de componentes pesados
+// Lazy loading de componentes pesados para reducir TBT
+const PropertyList = lazy(() => import("@/components/properties/list/PropertyList"));
+const SectionHeader = lazy(() => import("@/components/properties/shared/SectionHeader"));
 const PropertyFilters = lazy(() => import("@/components/properties/filters/PropertyFilters"));
 const Pagination = lazy(() => import("@/components/ui/Pagination"));
 
@@ -54,6 +54,11 @@ export default function PropertySearchContent() {
     const endIndex = startIndex + ITEMS_PER_PAGE;
     return properties.slice(startIndex, endIndex);
   }, [properties, page]);
+
+  // Solo pasar las primeras 6 propiedades al Hero para optimizar LCP
+  const heroProperties = useMemo(() => {
+    return properties.slice(0, 6);
+  }, [properties]);
 
   useEffect(() => {
     if (!isUserTypingRef.current) {
@@ -128,7 +133,7 @@ export default function PropertySearchContent() {
   return (
     <>
       <HeroSection
-        properties={visibleProperties}
+        properties={heroProperties}
         heroQuery={heroQuery}
         onQueryChange={(value) => {
           isUserTypingRef.current = true;
@@ -159,23 +164,27 @@ export default function PropertySearchContent() {
       </section>
 
       <section className="container mx-auto px-4 pb-16 space-y-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <SectionHeader
-            subtitle="Últimas publicaciones"
-            title="Propiedades seleccionadas para ti"
-          />
-        </div>
+        <Suspense fallback={null}>
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <SectionHeader
+              subtitle="Últimas publicaciones"
+              title="Propiedades seleccionadas para ti"
+            />
+          </div>
+        </Suspense>
 
-        <PropertyList
-          properties={visibleProperties}
-          loading={loading}
-          error={error}
-          onRetry={refetch}
-        />
+        <Suspense fallback={<LoadingSpinner size="md" />}>
+          <PropertyList
+            properties={visibleProperties}
+            loading={loading}
+            error={error}
+            onRetry={refetch}
+          />
+        </Suspense>
 
         {properties.length > ITEMS_PER_PAGE && (
           <div className="mt-8">
-            <Suspense fallback={<LoadingSpinner size="sm" />}>
+            <Suspense fallback={null}>
               <Pagination
                 currentPage={page}
                 totalPages={totalPages}

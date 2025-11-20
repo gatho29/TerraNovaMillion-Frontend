@@ -1,9 +1,11 @@
-import { Suspense } from "react";
+import { Suspense, lazy } from "react";
 import PropertySearchContent from "@/components/properties/PropertySearchContent";
-import WhyTerraNovaSection from "@/components/sections/WhyTerraNovaSection";
-import GrowBusinessSection from "@/components/sections/GrowBusinessSection";
-import SiteFooter from "@/components/layout/SiteFooter";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
+
+// Lazy load de secciones no críticas para mejorar TBT
+const WhyTerraNovaSection = lazy(() => import("@/components/sections/WhyTerraNovaSection"));
+const GrowBusinessSection = lazy(() => import("@/components/sections/GrowBusinessSection"));
+const SiteFooter = lazy(() => import("@/components/layout/SiteFooter"));
 
 export default function Home() {
   return (
@@ -11,9 +13,15 @@ export default function Home() {
       <Suspense fallback={<LoadingSpinner size="lg" />}>
         <PropertySearchContent />
       </Suspense>
-      <WhyTerraNovaSection />
-      <GrowBusinessSection />
-      <SiteFooter />
+      <Suspense fallback={null}>
+        <WhyTerraNovaSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <GrowBusinessSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <SiteFooter />
+      </Suspense>
     </main>
   );
 }

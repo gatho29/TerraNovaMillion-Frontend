@@ -33,7 +33,10 @@ export function useHeroCarousel({
         const next = (prev + 1) % heroProperties.length;
         setPrevHeroIndex(prev);
         setIsTransitioning(true);
-        setTimeout(() => setIsTransitioning(false), transitionDuration);
+        // Usar requestAnimationFrame para mejor performance
+        requestAnimationFrame(() => {
+          setTimeout(() => setIsTransitioning(false), transitionDuration);
+        });
         return next;
       });
     }, autoRotateInterval);
